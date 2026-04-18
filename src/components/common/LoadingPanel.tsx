@@ -57,21 +57,19 @@ export function LoadingPanel({
 }
 
 function isEmptyValue(value: any): boolean {
-  if (value === undefined || value === null) {
-    return true;
-  }
-
   if (Array.isArray(value)) {
     return value.length === 0 || value.every(isEmptyValue);
   }
 
-  if (typeof value === 'object') {
+  if (typeof value === 'object' && value !== null) {
     return Object.keys(value).length === 0 || Object.values(value).every(isEmptyValue);
   }
 
   return false;
 }
 
-function checkEmpty(data: any) {
+function checkEmpty(data: any): boolean {
+  if (!data) return false;
+
   return isEmptyValue(data);
 }
