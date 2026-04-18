@@ -79,8 +79,8 @@ export function MetricsTable({
       minHeight="400px"
     >
       <Grid padding="2">
-        {data && <ListTable {...props} data={filteredData} renderLabel={renderLabel} />}
-        {showMore && limit && (
+        <ListTable {...props} data={filteredData} renderLabel={renderLabel} />
+        {showMore && limit && filteredData.length > 0 && (
           <Row justifyContent="center" alignItems="flex-end" paddingTop="4">
             <LinkButton href={updateParams({ view: type })} variant="quiet">
               <IconLabel icon={<Maximize />}>{t(labels.more)}</IconLabel>

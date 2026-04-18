@@ -1,6 +1,7 @@
 import { Column, Heading, Row, Text } from '@umami/react-zen';
+import { Empty } from '@/components/common/Empty';
 import { Panel } from '@/components/common/Panel';
-import { useBoard } from '@/components/hooks';
+import { useBoard, useMessages } from '@/components/hooks';
 import { getBoardType, getResolvedComponentEntity, isOpenBoardType } from '@/lib/boards';
 import type { BoardComponentConfig } from '@/lib/types';
 import { BoardEntityBadge } from '../BoardEntityBadge';
@@ -16,13 +17,24 @@ export function BoardViewColumn({
   showEntityBadge?: boolean;
 }) {
   const { board } = useBoard();
+  const { t, messages } = useMessages();
   const boardType = getBoardType(board);
   const definition = component ? getComponentDefinition(component.type) : undefined;
   const { entityType, entityId } = getResolvedComponentEntity(board, component);
   const entityBadge = useBoardEntityBadgeProps(entityType, entityId, showEntityBadge);
 
-  if (!component || (!entityId && definition?.requiresWebsite !== false)) {
+  if (!component) {
     return null;
+  }
+
+  if (!entityId && definition?.requiresWebsite !== false) {
+    return (
+      <Panel height="100%">
+        <Column width="100%" height="100%" style={{ minHeight: '200px' }}>
+          <Empty message={t(messages.selectBoardEntityFirst)} />
+        </Column>
+      </Panel>
+    );
   }
 
   const title = component.title;
