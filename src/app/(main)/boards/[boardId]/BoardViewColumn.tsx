@@ -27,20 +27,28 @@ export function BoardViewColumn({
     return null;
   }
 
+  const title = component.title;
+  const description = component.description;
+  const showBadge = showEntityBadge && isOpenBoardType(boardType) && !!entityBadge;
+
   if (!entityId && definition?.requiresWebsite !== false) {
     return (
       <Panel height="100%">
+        {showBadge ? (
+          <Row justifyContent={title ? 'space-between' : 'flex-end'} alignItems="center">
+            {title && <Heading>{title}</Heading>}
+            <BoardEntityBadge {...entityBadge} />
+          </Row>
+        ) : (
+          title && <Heading>{title}</Heading>
+        )}
+        {description && <Text color="muted">{description}</Text>}
         <Column width="100%" height="100%" style={{ minHeight: '200px' }}>
           <Empty message={t(messages.selectBoardEntityFirst)} />
         </Column>
       </Panel>
     );
   }
-
-  const title = component.title;
-  const description = component.description;
-
-  const showBadge = showEntityBadge && isOpenBoardType(boardType) && !!entityBadge;
 
   return (
     <Panel height="100%">
