@@ -56,16 +56,22 @@ export function LoadingPanel({
   return null;
 }
 
+function isEmptyValue(value: any): boolean {
+  if (value === undefined || value === null) {
+    return true;
+  }
+
+  if (Array.isArray(value)) {
+    return value.length === 0 || value.every(isEmptyValue);
+  }
+
+  if (typeof value === 'object') {
+    return Object.keys(value).length === 0 || Object.values(value).every(isEmptyValue);
+  }
+
+  return false;
+}
+
 function checkEmpty(data: any) {
-  if (!data) return false;
-
-  if (Array.isArray(data)) {
-    return data.length <= 0;
-  }
-
-  if (typeof data === 'object') {
-    return Object.keys(data).length <= 0;
-  }
-
-  return !!data;
+  return isEmptyValue(data);
 }

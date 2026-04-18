@@ -1,5 +1,7 @@
 import { Column, Text } from '@umami/react-zen';
 import { memo } from 'react';
+import { Empty } from '@/components/common/Empty';
+import { useMessages } from '@/components/hooks';
 import type { BoardComponentConfig } from '@/lib/types';
 import { getComponentDefinition } from '../boardComponentRegistry';
 
@@ -12,12 +14,13 @@ function BoardComponentRendererComponent({
   websiteId?: string;
   entityType?: string;
 }) {
+  const { t, messages } = useMessages();
   const definition = getComponentDefinition(config.type);
 
   if (!definition) {
     return (
       <Column alignItems="center" justifyContent="center" width="100%" height="100%">
-        <Text color="muted">Unknown component: {config.type}</Text>
+        <Text color="muted">{t(messages.noDataAvailable)}</Text>
       </Column>
     );
   }
@@ -26,11 +29,7 @@ function BoardComponentRendererComponent({
     (entityType && definition.componentByEntityType?.[entityType]) || definition.component;
 
   if (!websiteId && definition.requiresWebsite !== false) {
-    return (
-      <Column alignItems="center" justifyContent="center" width="100%" height="100%">
-        <Text color="muted">Select a website</Text>
-      </Column>
-    );
+    return <Empty message={t(messages.selectBoardEntityFirst)} />;
   }
 
   return <Component {...(websiteId ? { websiteId } : {})} {...config.props} />;
